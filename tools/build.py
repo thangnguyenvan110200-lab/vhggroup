@@ -47,8 +47,8 @@ UNITS = [  # mục, trang, tên, màu, ảnh, ảnh phụ, logo
     ("3.2.1", "vhg-living-furniture", "VHG Living Furniture", "#0f7c79", "phong-an", ["phong-khach", "tu-lavabo"], "logo-vhg-living-furniture.png"),
     ("3.2.2", "vhg-home", "VHG Home", "#4b7f22", "tu-bep", ["van-ep", "tu-lavabo"], "logo-vhg-home.png"),
     ("3.2.3", "vhg-ex-import", "VHG Ex-Import", "#c2410c", "may-anh-nikon", ["kho-hang", "ho-chi-minh"], "logo-vhg-ex-import.png"),
-    ("3.2.4", "mega-cargo", "Mega Cargo", "#1668b8", "cau-cang", ["tau-container", "container"], None),
-    ("3.2.5", "vhg-energy", "VHG Energy", "#a66a00", "tam-pin", ["dien-mat-troi", "mai-nha"], None),
+    ("3.2.4", "mega-cargo", "Mega Cargo", "#1668b8", "cau-cang", ["tau-container", "container"], "logo-mega-cargo.svg"),
+    ("3.2.5", "vhg-energy", "VHG Energy", "#a66a00", "tam-pin", ["dien-mat-troi", "mai-nha"], "logo-vhg-energy.png"),
 ]
 NAV = [("gioi-thieu", "Giới thiệu"), ("he-sinh-thai", "Hệ sinh thái"), ("nang-luc", "Năng lực"), ("hop-tac", "Hợp tác"), ("hop-tac#lien-he", "Liên hệ")]
 SUB = {"gioi-thieu": [("tam-nhin", "Tầm nhìn và sứ mệnh"), ("hanh-trinh", "Hành trình phát triển"), ("chien-luoc", "Định hướng chiến lược"), ("lanh-dao", "Ban lãnh đạo")],
@@ -143,11 +143,8 @@ def stories():
         o += f'<article>{img(ph)}<div><h3>{e(t)}</h3>{paras(b)}{btn(l + ".html", bt)}</div></article>'
     return o + "</div>"
 def tiles():
-    o = '<div class="tiles">'
-    for u in UNITS:
-        inner = f'<img src="{IMG}{u[6]}" alt="{u[2]}" loading="lazy">' if u[6] else f"<span>{u[2]}</span>"
-        o += f'<a href="{u[1]}.html" class="{"pale" if u[1] == "vhg-home" else ""}" style="--c:{u[3]}">{inner}</a>'
-    return o + "</div>"
+    role = dict(S["2.2"]["items"])
+    return '<div class="tiles">' + "".join(f'<a href="{u[1]}.html"><span class="mark"><img src="{IMG}{u[6]}" alt="" loading="lazy"></span><strong>{u[2]}</strong><span>{e(role[u[2]])}</span></a>' for u in UNITS) + "</div>"
 cta = f'<section class="cta"><div class="wrap"><h2>{e(S["5.4"]["p"][0].rstrip("."))}</h2><div>{btn("hop-tac.html", "Xem cơ hội hợp tác", "light")}{btn("hop-tac.html#lien-he", "Liên hệ VHG", "light")}</div></div></section>'
 home = hero + f'''<section class="wrap sec">{head("Lĩnh vực hoạt động", S["3.1"]["p"][0])}{sectors}</section>
 <section class="tint"><div class="wrap sec split"><div><h2>{e(S["1.4"]["title"])}</h2>{paras(S["1.4"]["p"][2:4])}{btn("gioi-thieu.html", "Đọc giới thiệu tập đoàn")}</div>{stats(S["1.3"]["stats"], "six")}</div></section>
@@ -172,7 +169,7 @@ about = banner("Giới thiệu VHG Group", cap(S["1.1"]["p"][0]), "ha-noi") + f'
 <h3 class="mid">{v[2][0]}</h3><div class="trio">{"".join(f"<div><h4>{e(a)}</h4><p>{e(b)}</p></div>" for a, b in v[2][1])}</div></section>
 <section class="deep"><div class="wrap sec">{head(S["1.6"]["title"], cap(S["1.6"]["p"][0]).replace("– t", "– T"))}<div class="trio">{"".join(f"<div><h4>{e(a)}</h4><p>{e(b)}</p></div>" for a, b in S["1.6"]["items"])}</div></div></section>
 <section class="wrap sec" id="hanh-trinh">{head(S["2.1"]["title"], S["2.1"]["p"][0])}<ol class="time">{"".join(milestone(a, b) for a, b in S["2.1"]["items"])}</ol></section>
-<section class="tint" id="co-cau"><div class="wrap sec">{head(S["2.2"]["title"], S["2.2"]["p"][0])}{tiles()}{rows(S["2.2"]["items"])}<p class="note">{e(S["2.2"]["p"][1])}</p></div></section>
+<section class="tint" id="co-cau"><div class="wrap sec">{head(S["2.2"]["title"], S["2.2"]["p"][0])}{tiles()}<p class="note">{e(S["2.2"]["p"][1])}</p></div></section>
 <section class="wrap sec" id="chien-luoc">{head(S["2.3"]["title"], S["2.3"]["p"][0])}<p class="note top0">{e(S["2.3"]["p"][1])}</p><div class="trio six6">{"".join(f"<div><h4>{e(a)}</h4>{paras(b)}</div>" for a, b in S["2.3"]["subs"])}</div></section>
 <section class="tint" id="quan-tri"><div class="wrap sec">{head(S["5.1"]["title"], S["5.1"]["p"][0])}<div class="duo text">{"".join(f"<p>{e(x)}</p>" for x in S["5.1"]["p"][1:])}</div></div></section>
 <section class="wrap sec" id="lanh-dao">{head(S["5.2"]["title"])}<ul class="leaders">{"".join(leader(n, b) for n, b in S["5.2"]["subs"] if n not in AN)}</ul></section>{cta}'''
