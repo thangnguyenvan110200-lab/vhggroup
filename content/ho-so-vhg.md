@@ -322,7 +322,7 @@ VHG phát triển trên nền tảng kinh nghiệm hợp tác với các thươn
 
 **Thương hiệu quốc tế.** Nikon, Kodak.
 
-**Khách hàng nội thất.** TJX, El Corte Inglés, Big Lots, Living Style, Magic Wood.
+**Khách hàng nội thất.** TJX, El Corte Inglés, Big Lots, Living Style, Magic Wood, Fabuwood.
 
 **Kênh bán lẻ và phân phối.** The Home Depot, Amazon, Wayfair, Houzz, Overstock.
 
