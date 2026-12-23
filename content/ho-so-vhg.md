@@ -31,9 +31,9 @@ Chủ tịch Hội đồng Quản trị
 |                       |                       |                       |
 | Năm thành lập         | Năm kinh nghiệm       | Công ty thành viên    |
 +=======================+=======================+=======================+
-| 5                     | 3                     | 1.000+                |
+| 5                     | 3                     |                       |
 |                       |                       |                       |
-| Lĩnh vực kinh doanh   | Quốc gia hoạt động    | Tỷ đồng doanh thu/năm |
+| Lĩnh vực kinh doanh   | Quốc gia hoạt động    |                       |
 +-----------------------+-----------------------+-----------------------+
 
 ## 1.4. Giới thiệu VHG Group
