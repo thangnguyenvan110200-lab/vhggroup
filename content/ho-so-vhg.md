@@ -374,7 +374,7 @@ Tổng Giám đốc Mega Cargo JSC, thành viên Văn phòng Hội đồng Quả
 
 ### Bùi Huy Quỳnh Anh
 
-Quản lý Phát triển Kinh doanh, thành viên Văn phòng Hội đồng Quản trị.
+Giám đốc Phát triển Kinh doanh, thành viên Văn phòng Hội đồng Quản trị.
 
 ### Đinh Thanh Giang
 

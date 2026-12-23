@@ -159,7 +159,8 @@ home = hero + f'''<section class="wrap sec">{head("Lĩnh vực hoạt động", 
 v = S["1.5"]["subs"]; msg = S["1.2"]["p"]
 def milestone(t, d):
     y, n = t.split(": ", 1); return f"<li><span>{e(y)}</span><div><h3>{e(n)}</h3><p>{e(d)}</p></div></li>"
-PHOTO = {"Bùi Lê Huy": "bui-le-huy", "Bùi Thu Hương": "bui-thu-huong", "Đinh Thanh Giang": "dinh-thanh-giang", "Trần Trà My": "tran-tra-my"}
+AN = {"Đặng Phi Hùng"}  # tạm ẩn khỏi trang; xóa tên ở đây để hiện lại
+PHOTO = {"Bùi Huy Quỳnh Anh": "bui-huy-quynh-anh", "Bùi Lê Huy": "bui-le-huy", "Bùi Thu Hương": "bui-thu-huong", "Đinh Thanh Giang": "dinh-thanh-giang", "Trần Trà My": "tran-tra-my"}
 def leader(n, b):
     pic = f'<img src="{IMG}{PHOTO[n]}.webp" alt="{e(n)}" loading="lazy">' if n in PHOTO else f'<div class="nophoto"><img src="{IMG}logo-vhg-trang.png" alt=""></div>'
     role, _, more = b[0].partition(". ")
@@ -174,7 +175,7 @@ about = banner("Giới thiệu VHG Group", cap(S["1.1"]["p"][0]), "ha-noi") + f'
 <section class="tint" id="co-cau"><div class="wrap sec">{head(S["2.2"]["title"], S["2.2"]["p"][0])}{tiles()}{rows(S["2.2"]["items"])}<p class="note">{e(S["2.2"]["p"][1])}</p></div></section>
 <section class="wrap sec" id="chien-luoc">{head(S["2.3"]["title"], S["2.3"]["p"][0])}<p class="note top0">{e(S["2.3"]["p"][1])}</p><div class="trio six6">{"".join(f"<div><h4>{e(a)}</h4>{paras(b)}</div>" for a, b in S["2.3"]["subs"])}</div></section>
 <section class="tint" id="quan-tri"><div class="wrap sec">{head(S["5.1"]["title"], S["5.1"]["p"][0])}<div class="duo text">{"".join(f"<p>{e(x)}</p>" for x in S["5.1"]["p"][1:])}</div></div></section>
-<section class="wrap sec" id="lanh-dao">{head(S["5.2"]["title"])}<ul class="leaders">{"".join(leader(n, b) for n, b in S["5.2"]["subs"])}</ul></section>{cta}'''
+<section class="wrap sec" id="lanh-dao">{head(S["5.2"]["title"])}<ul class="leaders">{"".join(leader(n, b) for n, b in S["5.2"]["subs"] if n not in AN)}</ul></section>{cta}'''
 
 # ---------- Hệ sinh thái ----------
 eco = banner(S["3.1"]["title"], S["3.1"]["p"][0], "ho-chi-minh") + f'''
