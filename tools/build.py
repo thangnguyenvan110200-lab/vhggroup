@@ -51,7 +51,7 @@ UNITS = [  # mục, trang, tên, màu, ảnh, ảnh phụ, logo
     ("3.2.5", "vhg-energy", "VHG Energy", "#a66a00", "tam-pin", ["dien-mat-troi", "mai-nha"], "logo-vhg-energy.png"),
 ]
 NAV = [("gioi-thieu", "Giới thiệu"), ("he-sinh-thai", "Hệ sinh thái"), ("hop-tac", "Hợp tác"), ("hop-tac#lien-he", "Liên hệ")]
-SUB = {"gioi-thieu": [("tam-nhin", "Tầm nhìn và giá trị cốt lõi"), ("hanh-trinh", "Hành trình phát triển"), ("co-cau", "Cơ cấu tập đoàn"), ("lanh-dao", "Ban lãnh đạo"), ("nang-luc", "Năng lực toàn cầu"), ("ben-vung", "Chất lượng và bền vững"), ("doi-tac", "Thị trường và đối tác"), ("du-an", "Dự án tiêu biểu"), ("chien-luoc", "Định hướng chiến lược")],
+SUB = {"gioi-thieu": [("tam-nhin", "Tầm nhìn và giá trị cốt lõi"), ("hanh-trinh", "Hành trình phát triển"), ("co-cau", "Cơ cấu tập đoàn"), ("lanh-dao", "Ban lãnh đạo"), ("nang-luc", "Năng lực toàn cầu"), ("ben-vung", "Chất lượng và bền vững"), ("chien-luoc", "Định hướng chiến lược"), ("du-an", "Dự án tiêu biểu"), ("doi-tac", "Thị trường và đối tác")],
        "hop-tac": [("co-hoi", "Cơ hội hợp tác"), ("lien-he", "Thông tin liên hệ")]}
 CONTACT = dict(S["5.4"]["items"])
 MAIL, TEL = CONTACT["Email"], CONTACT["Điện thoại"]
@@ -169,7 +169,7 @@ def logos():
             o += f'<div style="--n:{len(names)}"><h3>{e(t)}</h3><ul>' + "".join(f'<li><img src="{IMG}doi-tac/{LOGO[n]}.webp" alt="{e(n)}" loading="lazy"></li>' if n in LOGO else f"<li><span>{e(n)}</span></li>" for n in names) + "</ul></div>"
         o += "</div>"
     return o + "</div>"
-INPAGE = '<nav class="inpage" aria-label="Trong trang này"><div class="wrap">' + "".join(f'<a href="#{h}">{t}</a>' for h, t in [("tong-quan", "Tổng quan"), ("tam-nhin", "Tầm nhìn"), ("hanh-trinh", "Hành trình"), ("co-cau", "Cơ cấu"), ("lanh-dao", "Ban lãnh đạo"), ("nang-luc", "Năng lực"), ("ben-vung", "Bền vững"), ("doi-tac", "Đối tác"), ("du-an", "Dự án"), ("chien-luoc", "Chiến lược")]) + "</div></nav>"
+INPAGE = '<nav class="inpage" aria-label="Trong trang này"><div class="wrap">' + "".join(f'<a href="#{h}">{t}</a>' for h, t in [("tong-quan", "Tổng quan"), ("tam-nhin", "Tầm nhìn"), ("hanh-trinh", "Hành trình"), ("co-cau", "Cơ cấu"), ("lanh-dao", "Ban lãnh đạo"), ("nang-luc", "Năng lực"), ("ben-vung", "Bền vững"), ("chien-luoc", "Chiến lược"), ("du-an", "Dự án"), ("doi-tac", "Đối tác")]) + "</div></nav>"
 v = S["1.5"]["subs"]; msg = S["1.2"]["p"]
 def milestone(t, d):
     y, n = t.split(": ", 1); return f"<li><span>{e(y)}</span><div><h3>{e(n)}</h3><p>{e(d)}</p></div></li>"
@@ -189,9 +189,9 @@ about = banner("Giới thiệu VHG Group", cap(S["1.1"]["p"][0]), "ha-noi") + IN
 <section class="tint" id="lanh-dao"><div class="wrap sec">{head(S["5.2"]["title"])}<ul class="leaders">{"".join(leader(n, b) for n, b in S["5.2"]["subs"] if n not in AN)}</ul></div></section>
 <section class="wrap sec" id="nang-luc">{head("Năng lực toàn cầu", S["4.1"]["p"][0])}<div class="split start"><div>{offset("tau-container")}<p class="lead gap">{e(S["4.1"]["p"][1])}</p>{stats(S["4.1"]["stats"], "two")}</div>{rows(S["4.1"]["items"])}</div></section>
 <section class="tint" id="ben-vung"><div class="wrap sec">{head(S["4.4"]["title"], S["4.4"]["p"][0])}<div class="split">{offset("mai-nha")}<div><p class="lead">{e(S["4.4"]["p"][1])}</p>{rows(S["4.4"]["items"])}</div></div></div></section>
-<section class="wrap partners" id="doi-tac"><h2>{e(S["4.2"]["title"])}</h2><p>{e(S["4.2"]["p"][0])}</p>{logos()}</section>
+<section class="wrap sec" id="chien-luoc">{head(S["2.3"]["title"], S["2.3"]["p"][0])}<p class="note top0">{e(S["2.3"]["p"][1])}</p><div class="trio six6">{"".join(f"<div><h4>{e(a)}</h4>{paras(b)}</div>" for a, b in S["2.3"]["subs"])}</div></section>
 <section class="tint" id="du-an"><div class="wrap sec">{head(S["4.3"]["title"])}{stories()}</div></section>
-<section class="wrap sec" id="chien-luoc">{head(S["2.3"]["title"], S["2.3"]["p"][0])}<p class="note top0">{e(S["2.3"]["p"][1])}</p><div class="trio six6">{"".join(f"<div><h4>{e(a)}</h4>{paras(b)}</div>" for a, b in S["2.3"]["subs"])}</div></section>{cta}'''
+<section class="wrap partners" id="doi-tac"><h2>{e(S["4.2"]["title"])}</h2><p>{e(S["4.2"]["p"][0])}</p>{logos()}</section>{cta}'''
 
 # ---------- Hệ sinh thái ----------
 eco = banner(S["3.1"]["title"], S["3.1"]["p"][0], "ho-chi-minh") + f'''

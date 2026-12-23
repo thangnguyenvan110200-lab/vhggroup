@@ -143,12 +143,12 @@ h4{font-size:19px;font-weight:700;line-height:1.35;color:var(--navy)}
 /* Logo khách hàng và đối tác */
 .partners{padding-block:clamp(56px,7vw,92px)}
 .partners>p{margin-top:14px;max-width:900px;font-size:18px;font-weight:650;color:var(--navy)}
-.lrow{padding-top:36px}.lrow.multi{display:grid;grid-template-columns:2fr 3fr 2fr;gap:34px}
+.lrow{padding-top:28px}.lrow.multi{display:grid;grid-template-columns:2fr 3fr 2fr;gap:34px}
 .lrow h3{font-size:16px;font-weight:600;color:var(--soft)}
 .lrow ul{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:20px 30px;margin-top:14px}
-.lrow li{display:grid;place-items:center;height:92px}
-.lrow img{max-width:min(150px,100%);max-height:72px;width:auto;height:auto}
-.lrow span{font-size:21px;font-weight:750;color:var(--navy);text-align:center;line-height:1.2}
+.lrow li{display:grid;place-items:center;height:60px}
+.lrow img{max-width:min(100px,100%);max-height:44px;width:auto;height:auto}
+.lrow span{font-size:16px;font-weight:750;color:var(--navy);text-align:center;line-height:1.2}
 .trio{display:grid;grid-template-columns:repeat(3,1fr);gap:36px 40px}.trio h4{margin-bottom:8px}
 .trio>div{border-top:2px solid var(--blue);padding-top:18px}.deep .trio>div{border-color:#5d9bd3}
 .time li{display:grid;grid-template-columns:250px 1fr;gap:40px;padding-bottom:36px;position:relative}
@@ -225,7 +225,7 @@ footer a{color:#fff}.foot{display:grid;grid-template-columns:1fr 1.7fr 1fr;gap:5
  .leaders{grid-template-columns:1fr;gap:28px}.leaders li:nth-child(n+3){grid-column:1/-1}.leaders li:nth-child(-n+2){grid-column:1/-1;gap:18px;align-items:center}.leaders li:nth-child(-n+2) h3{font-size:22px;margin-top:0}
  .products{grid-template-columns:1fr;gap:36px}.products li,.products li:nth-child(-n+2){grid-column:auto}.lfsite .wrap{flex-direction:column;align-items:flex-start}
  .values{grid-template-columns:1fr;gap:16px}.values>div{padding:32px 24px 36px}
- .lrow ul,.lrow.multi ul{grid-template-columns:repeat(2,1fr)}.lrow li{height:84px}.lrow img{max-width:min(130px,100%);max-height:62px}.lrow li:last-child:nth-child(odd){grid-column:1/-1}
+ .lrow ul,.lrow.multi ul{grid-template-columns:repeat(3,1fr);gap:12px 18px}.lrow li{height:56px}.lrow img{max-width:min(92px,100%);max-height:40px}
  .coop{grid-template-columns:1fr}.coop>div,.coop>div:nth-child(-n+2){grid-column:auto;padding:24px}
  .foot,.foot-off{grid-template-columns:1fr}.foot{gap:32px}.foot-off{grid-row:auto}
  .drawer nav{grid-template-columns:1fr;gap:26px;padding-block:32px 90px}
