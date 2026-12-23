@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Tạo các trang HTML từ content/ho-so-vhg.md.  Chạy: python3 tools/build.py"""
-import re, pathlib, html
+import re, pathlib, html, json
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 IMG = "assets/img/"
 
@@ -53,7 +53,7 @@ UNITS = [  # mục, trang, tên, màu, ảnh, ảnh phụ, logo
 TITLE = {"vhg-living-furniture": "Cung ứng nội thất tích hợp", "vhg-home": "Nền tảng sản xuất nội thất chủ lực của Tập đoàn", "vhg-ex-import": "Đưa thương hiệu quốc tế đến Việt Nam",
          "mega-cargo": "Giải pháp Logistics Thông minh, Kết nối Việt Nam với Quốc tế", "vhg-energy": "Đầu tư năng lượng sạch cho tăng trưởng có trách nhiệm"}
 NAV = [("gioi-thieu", "Giới thiệu"), ("he-sinh-thai", "Hệ sinh thái"), ("hop-tac", "Hợp tác"), ("hop-tac#lien-he", "Liên hệ")]
-SUB = {"gioi-thieu": [("tong-quan", "Tổng quan"), ("hanh-trinh", "Hành trình"), ("tam-nhin", "Tầm nhìn & Giá trị"), ("co-cau", "Cơ cấu & Lãnh đạo"), ("nang-luc", "Năng lực"), ("chien-luoc", "Chiến lược"), ("ben-vung", "Bền vững"), ("doi-tac", "Đối tác")],
+SUB = {"gioi-thieu": [("tong-quan", "Tổng quan"), ("hanh-trinh", "Hành trình"), ("tam-nhin", "Tầm nhìn & Giá trị"), ("co-cau", "Cơ cấu & Lãnh đạo"), ("nang-luc", "Năng lực"), ("chien-luoc", "Chiến lược"), ("ben-vung", "Bền vững"), ("tin-tuc", "Tin tức"), ("doi-tac", "Đối tác")],
        "hop-tac": [("co-hoi", "Cơ hội hợp tác"), ("lien-he", "Thông tin liên hệ")]}
 CONTACT = dict(S["5.4"]["items"])
 MAIL, TEL = CONTACT["Email"], CONTACT["Điện thoại"]
@@ -140,12 +140,13 @@ def sector(u):
     return f'<article class="sector" style="--c:{u[3]}"><a href="{u[1]}.html"><div class="offset">{img(u[4], "", "(max-width:760px) 100vw, 33vw")}</div><h3>{e(cap(s["p"][0]))}</h3><p class="unit">{u[2]}</p><p>{e(dict(S["2.2"]["items"])[u[2]])}</p><span class="go">{ARROW}</span></a></article>'
 sectors = '<div class="sectors">' + "".join(map(sector, UNITS)) + "</div>"
 def steps(): return '<ol class="steps">' + "".join(f'<li><h3>{e(a.split(". ",1)[1])}</h3><p>{e(b)}</p></li>' for a, b in S["3.3"]["items"]) + "</ol>"
-ST = [("phong-khach", "vhg-living-furniture", "Xem VHG Living Furniture"), ("may-anh-nikon", "vhg-ex-import", "Xem VHG Ex-Import"), ("dien-mat-troi", "vhg-energy", "Xem VHG Energy")]
-def stories():
-    o = '<div class="stories">'
-    for (t, b), (ph, l, bt), u in zip(S["4.3"]["subs"], ST, (UNITS[0], UNITS[2], UNITS[4])):
-        o += f'<article>{img(ph)}<div><h3>{e(t)}</h3>{paras(b)}{btn(l + ".html", bt)}</div></article>'
-    return o + "</div>"
+NEWS = json.loads((ROOT / "content/tin-tuc.json").read_text(encoding="utf-8"))  # bài đầu tiên là tin nổi bật
+ALL_NEWS = "https://www.vhg.vn/vi/blog"
+def post(n, big=False):
+    return f'<article class="post{" big" if big else ""}"><a href="{e(n["link"])}">{img(n["anh"], "", "(max-width:760px) 100vw, " + ("50vw" if big else "33vw"))}<div><time>{n["ngay"]}</time><h3>{e(n["tieu_de"])}</h3><p>{e(n["tom_tat"])}</p><span class="more">Xem thêm{ARROW}</span></div></a></article>'
+def news(feature):
+    big, rest = (post(NEWS[0], True), NEWS[1:4]) if feature else ("", NEWS[:1] + NEWS[2:4])
+    return head("Tin tức tập đoàn") + f'<div class="news">{big}{"".join(map(post, rest))}</div><p class="allnews">{btn(ALL_NEWS, "Xem tất cả tin tức")}</p>'
 def tiles():
     role = dict(S["2.2"]["items"])
     return '<div class="tiles">' + "".join(f'<a href="{u[1]}.html"><span class="mark"><img src="{IMG}{u[6]}" alt="" loading="lazy"></span><strong>{u[2]}</strong><span>{e(role[u[2]])}</span></a>' for u in UNITS) + "</div>"
@@ -153,7 +154,7 @@ cta = f'<section class="cta"><div class="wrap"><h2>{e(S["5.4"]["p"][0].rstrip(".
 home = hero + f'''<section class="tint" id="gioi-thieu"><div class="wrap sec split"><div><h2>Hơn ba thập kỷ kết nối thị trường</h2>{paras(S["1.4"]["p"][2:4])}{btn("gioi-thieu.html", "Đọc giới thiệu tập đoàn")}</div>{stats(S["1.3"]["stats"], "six five")}</div></section>
 <section class="wrap sec" id="linh-vuc">{head("Lĩnh vực hoạt động", S["3.1"]["p"][0])}{sectors}</section>
 <section class="tint" id="giai-phap"><div class="wrap sec">{head(S["3.3"]["title"], S["3.3"]["p"][0])}{steps()}</div></section>
-<section class="wrap sec" id="du-an">{head(S["4.3"]["title"])}{stories()}</section>
+<section class="wrap sec" id="tin-tuc">{news(True)}</section>
 <section class="tint" id="thanh-vien"><div class="wrap sec">{head("Đơn vị thành viên")}{tiles()}</div></section>{cta}'''
 
 # ---------- Giới thiệu ----------
@@ -195,9 +196,9 @@ about = banner("Giới thiệu VHG Group", cap(S["1.1"]["p"][0]), "ha-noi") + IN
 <section class="wrap sec" id="nang-luc">{head("Năng lực cốt lõi", S["3.4"]["p"][0])}<div class="trio six6">{"".join(f"<div><h4>{e(a)}</h4><p>{e(b)}</p></div>" for a, b in S["3.4"]["items"])}</div><p class="note">{e(S["3.4"]["p"][1])}</p></section>
 <section class="tint" id="chuoi-cung-ung"><div class="wrap sec">{head("Năng lực chuỗi cung ứng", S["3.3"]["p"][0])}{steps()}</div></section>
 <section class="wrap sec" id="mang-luoi">{head(S["4.1"]["title"], S["4.1"]["p"][0])}<div class="split start"><div>{offset("tau-container")}<p class="lead gap">{e(S["4.1"]["p"][1])}</p>{stats(S["4.1"]["stats"], "two")}</div>{rows(S["4.1"]["items"])}</div></section>
-<section class="tint" id="du-an"><div class="wrap sec">{head(S["4.3"]["title"])}{stories()}</div></section>
-<section class="wrap sec" id="chien-luoc">{head(S["2.3"]["title"], S["2.3"]["p"][0])}<p class="note top0">{e(S["2.3"]["p"][1])}</p><div class="trio six6">{"".join(f"<div><h4>{e(a)}</h4>{paras(b)}</div>" for a, b in S["2.3"]["subs"])}</div></section>
-<section class="tint" id="ben-vung"><div class="wrap sec">{head(S["4.4"]["title"], S["4.4"]["p"][0])}<div class="split">{offset("mai-nha")}<div><p class="lead">{e(S["4.4"]["p"][1])}</p>{rows(S["4.4"]["items"])}</div></div></div></section>
+<section class="tint" id="chien-luoc"><div class="wrap sec">{head(S["2.3"]["title"], S["2.3"]["p"][0])}<p class="note top0">{e(S["2.3"]["p"][1])}</p><div class="trio six6">{"".join(f"<div><h4>{e(a)}</h4>{paras(b)}</div>" for a, b in S["2.3"]["subs"])}</div></div></section>
+<section class="wrap sec" id="ben-vung">{head(S["4.4"]["title"], S["4.4"]["p"][0])}<div class="split">{offset("mai-nha")}<div><p class="lead">{e(S["4.4"]["p"][1])}</p>{rows(S["4.4"]["items"])}</div></div></section>
+<section class="tint" id="tin-tuc"><div class="wrap sec">{news(False)}</div></section>
 <section class="wrap partners" id="doi-tac"><h2>{e(S["4.2"]["title"])}</h2><p>{e(S["4.2"]["p"][0])}</p>{logos()}</section>{cta}'''
 
 # ---------- Hệ sinh thái ----------

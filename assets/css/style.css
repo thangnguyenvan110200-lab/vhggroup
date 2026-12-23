@@ -102,12 +102,16 @@ h4{font-size:19px;font-weight:700;line-height:1.35;color:var(--navy)}
 .steps li:not(:last-child)::after{content:"";position:absolute;top:22px;left:46px;right:-20px;height:2px;background:var(--blue)}
 .steps h3{font-size:17.5px;margin-bottom:8px}.steps p{font-size:15.5px;line-height:1.55}
 
-.stories{display:grid;grid-template-columns:repeat(2,1fr);gap:44px 34px}
-.stories article{display:flex;flex-direction:column}
-.stories article>img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:14px}
-.stories h3{margin:22px 0 10px}.stories .btn{margin-top:20px}
-.stories article:first-child{grid-column:1/-1;display:grid;grid-template-columns:1.1fr 1fr;gap:48px;align-items:center}
-.stories article:first-child>img{aspect-ratio:3/2}.stories article:first-child h3{font-size:27px;margin-top:0}
+/* Tin tức */
+.news{display:grid;grid-template-columns:repeat(3,1fr);gap:44px 28px}
+.post a{display:flex;flex-direction:column;height:100%;color:inherit;text-decoration:none}
+.post img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:14px}
+.post a>div{display:flex;flex-direction:column;flex:1;padding-top:18px}
+.post time{font-size:14.5px;font-weight:600;color:var(--soft)}.post h3{margin:6px 0 10px;font-size:19.5px}.post p{margin-bottom:16px}
+.post a:hover h3{color:var(--blue)}.post a:hover .more{color:var(--blue)}
+.post.big{grid-column:1/-1}.post.big a{display:grid;grid-template-columns:1.15fr 1fr;gap:48px;align-items:center}
+.post.big a>div{padding:0}.post.big h3{margin:10px 0 14px;font-size:28px}.post.big .more{margin-top:6px}
+.allnews{margin-top:44px;text-align:center}
 
 /* Đơn vị thành viên: năm ô bằng nhau, hàng lẻ luôn canh giữa */
 .tiles{display:flex;flex-wrap:wrap;justify-content:center;gap:18px}
@@ -204,7 +208,7 @@ footer a{color:#fff}.foot{display:grid;grid-template-columns:1fr 1.7fr 1fr;gap:5
  .top .nav{display:none}.drawer nav{grid-template-columns:1fr 1fr}
  .top .wrap{grid-template-columns:auto 1fr}
  .steps{grid-template-columns:repeat(3,1fr);row-gap:36px}.steps li:nth-child(3)::after{display:none}
- .split,.stories article:first-child,.contact{gap:40px}
+ .split,.contact{gap:40px}
  .tiles a{flex-basis:calc((100% - 36px)/3)}
  .foot{grid-template-columns:1fr 1fr}.foot-off{grid-column:1/-1;grid-row:2}
  .letter{grid-template-columns:240px 1fr;gap:40px}
@@ -215,7 +219,7 @@ footer a{color:#fff}.foot{display:grid;grid-template-columns:1fr 1.7fr 1fr;gap:5
  .wrap{padding-inline:20px}
  .slide{height:min(640px,calc(100svh - 118px))}.slide::after{background:linear-gradient(0deg,rgba(7,41,77,.95) 30%,rgba(7,41,77,.1) 95%)}
  .slide .wrap{padding-bottom:92px}.cap p{font-size:15.5px;line-height:1.55;margin:14px 0 20px}.cap h1,.cap h2{font-size:32px}.ctrl{bottom:20px}
- .split,.duo,.duo.text,.trio,.letter,.contact,.stories,.stories article:first-child{grid-template-columns:1fr}
+ .split,.duo,.duo.text,.trio,.letter,.contact{grid-template-columns:1fr}
  .duo.text{gap:16px}.split.rev .offset{order:2}
  .sectors{grid-template-columns:1fr}.sector,.sector:nth-child(-n+2){grid-column:auto}
  .steps{grid-template-columns:1fr;gap:0}.steps li{padding:0 0 28px 66px;min-height:80px}.steps li:not(:last-child)::after{top:46px;bottom:0;left:22px;right:auto;width:2px;height:auto;display:block}
@@ -231,6 +235,7 @@ footer a{color:#fff}.foot{display:grid;grid-template-columns:1fr 1.7fr 1fr;gap:5
  .time li>span{text-align:left;font-size:23px}.time li>div{border:0;padding:0!important;margin:0!important}.time li>div::before{left:-41px;top:-34px}
  .leaders{grid-template-columns:1fr;gap:28px}.leaders li:nth-child(n+3){grid-column:1/-1}.leaders li:nth-child(-n+2){grid-column:1/-1;gap:18px;align-items:center}.leaders li:nth-child(-n+2) h3{font-size:22px;margin-top:0}
  .products{grid-template-columns:1fr;gap:36px}.products li,.products li:nth-child(-n+2){grid-column:auto}.lfsite .wrap{flex-direction:column;align-items:flex-start}
+ .news{grid-template-columns:1fr;gap:36px}.post.big a{display:flex;gap:0}.post.big a>div{padding-top:18px}.post.big h3{font-size:22px}
  .values{grid-template-columns:1fr;gap:16px}.values>div{padding:32px 24px 36px}
  .lrow ul,.lrow.multi ul{grid-template-columns:repeat(3,1fr);gap:12px 18px}.lrow li{height:56px}.lrow img{max-width:min(92px,100%);max-height:40px}
  .coop{grid-template-columns:1fr}.coop>div{grid-column:auto;padding:24px}
