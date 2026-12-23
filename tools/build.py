@@ -216,7 +216,7 @@ LF_SP = [  # nội dung lấy từ website LF, mục Sản phẩm
 ]
 def lf_products():
     li = "".join(f'<li><a href="{LF}#sp-{k}"><img src="{IMG}lf-{k}.webp" alt="" loading="lazy"><h3>{t}</h3><p>{d}</p><p class="range">{r}</p><span class="more">Xem trên website LF{ARROW}</span></a></li>' for k, t, d, r in LF_SP)
-    quick = "".join(f'<a href="{LF}#{h}">{t}</a>' for h, t in [("giai-phap", "Giải pháp kinh doanh"), ("quy-trinh", "Quy trình hợp tác"), ("nang-luc", "Năng lực sản xuất"), ("chat-luong", "Quản trị chất lượng"), ("lien-he", "Yêu cầu báo giá")])
+    quick = "".join(f'<a href="{LF}#{h}">{t}</a>' for h, t in [("tong-quan", "Giới thiệu LF"), ("giai-phap", "Giải pháp chuỗi cung ứng"), ("nang-luc", "Năng lực và lợi thế"), ("mang-luoi", "Mạng lưới hoạt động"), ("lien-he", "Hợp tác và báo giá")])
     return f'<section class="wrap sec" id="san-pham">{head("Năm nhóm sản phẩm")}<ul class="products">{li}</ul></section>', f'<section class="lfsite"><div class="wrap"><div><h2>Website VHG Living Furniture</h2><nav aria-label="Các mục trên website LF">{quick}</nav></div>{btn(LF, "Mở website LF", "light")}</div></section>'
 
 def unit_page(i):
