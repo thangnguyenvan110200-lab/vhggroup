@@ -5,7 +5,7 @@ Website tĩnh (HTML, CSS, JavaScript), không cần máy chủ hay cơ sở dữ
 ## Sửa nội dung
 
 1. Sửa chữ trong `content/ho-so-vhg.md` (nội dung từ hồ sơ tập đoàn 2027).
-2. Chạy `python3 tools/build.py` để tạo lại 10 trang HTML.
+2. Chạy `python3 tools/build.py` để tạo lại 9 trang HTML.
 
 Không sửa trực tiếp các file `.html`: lần chạy sau sẽ ghi đè.
 
@@ -20,4 +20,6 @@ Không sửa trực tiếp các file `.html`: lần chạy sau sẽ ghi đè.
 
 - Logo và chân dung ban lãnh đạo: www.vhg.vn
 - Ảnh minh họa: Unsplash (Unsplash License)
+- Logo đối tác: www.vhg.vn; Amazon, El Corte Inglés, Big Lots từ Wikimedia Commons
+- Biểu tượng: Lucide (ISC)
 - Phông chữ: Montserrat (SIL Open Font License, xem `assets/fonts/OFL.txt`)
