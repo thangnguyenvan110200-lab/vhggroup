@@ -27,7 +27,7 @@ Chủ tịch Hội đồng Quản trị
 ## 1.3. VHG Group qua những con số
 
 +-----------------------+-----------------------+-----------------------+
-| 1993                  | 30+                   | 7                     |
+| 1993                  | 30+                   | 5                     |
 |                       |                       |                       |
 | Năm thành lập         | Năm kinh nghiệm       | Công ty thành viên    |
 +=======================+=======================+=======================+
@@ -42,7 +42,7 @@ Một đối tác. Năng lực của cả hệ sinh thái.
 
 VHG Group là tập đoàn Việt Nam hoạt động trong năm lĩnh vực: sản xuất, chuỗi cung ứng tích hợp, logistics quốc tế, thương mại và phân phối, năng lượng tái tạo.
 
-Khởi nguồn từ lĩnh vực phân phối các thương hiệu quốc tế, VHG từng bước xây dựng năng lực phát triển nguồn cung và mở rộng sang hoạt động sản xuất. Ngày nay, hệ sinh thái gồm bảy công ty thành viên giúp chúng tôi đồng hành với các nhà bán lẻ, nhà nhập khẩu, thương hiệu và nhà sản xuất trong suốt hành trình đưa sản phẩm đến thị trường.
+Khởi nguồn từ lĩnh vực phân phối các thương hiệu quốc tế, VHG từng bước xây dựng năng lực phát triển nguồn cung và mở rộng sang hoạt động sản xuất. Ngày nay, hệ sinh thái gồm năm công ty thành viên giúp chúng tôi đồng hành với các nhà bán lẻ, nhà nhập khẩu, thương hiệu và nhà sản xuất trong suốt hành trình đưa sản phẩm đến thị trường.
 
 Với sự hiện diện tại Việt Nam, Campuchia và Hoa Kỳ, VHG kết hợp am hiểu địa phương với kinh nghiệm thương mại quốc tế để mang đến những giải pháp linh hoạt, phù hợp với nhu cầu của từng đối tác.
 
@@ -92,7 +92,7 @@ Từ thương mại quốc tế đến hệ sinh thái chuỗi cung ứng tích 
 
 ## 2.2. Cơ cấu tập đoàn
 
-Bảy công ty thành viên trong năm lĩnh vực kinh doanh bổ trợ, cùng phát huy chuyên môn trên một định hướng phát triển chung.
+Năm công ty thành viên trong năm lĩnh vực kinh doanh bổ trợ, cùng phát huy chuyên môn trên một định hướng phát triển chung.
 
 **VHG Home.** Sản xuất nội thất và phát triển sản phẩm.
 
