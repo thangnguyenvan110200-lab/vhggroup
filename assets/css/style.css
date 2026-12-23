@@ -175,7 +175,7 @@ h4{font-size:19px;font-weight:700;line-height:1.35;color:var(--navy)}
 .rows dt{font-weight:700;font-size:18px;color:var(--c)}.rows dd{margin-top:4px}
 .coop{display:grid;grid-template-columns:repeat(6,1fr);gap:26px;margin-top:48px}
 .coop>div{grid-column:span 2;display:flex;flex-direction:column;align-items:flex-start;padding:30px;border-radius:14px;background:var(--tint)}
-.coop>div:nth-child(-n+2){grid-column:span 3}.coop p{margin:10px 0 24px}.coop .btn{margin-top:auto}
+.coop p{margin:10px 0 24px}.coop .btn{margin-top:auto}
 .contact{display:grid;grid-template-columns:1fr 1.25fr;gap:56px;align-items:start}
 .direct{background:var(--blue);color:#fff;border-radius:14px;padding:32px}.direct div+div{margin-top:20px}.direct dt{color:#cfe2f5}.direct dd{font-size:20px;font-weight:700;overflow-wrap:anywhere}.direct a{color:#fff;text-underline-offset:4px}
 /* Sản phẩm VHG Living Furniture */
@@ -233,7 +233,7 @@ footer a{color:#fff}.foot{display:grid;grid-template-columns:1fr 1.7fr 1fr;gap:5
  .products{grid-template-columns:1fr;gap:36px}.products li,.products li:nth-child(-n+2){grid-column:auto}.lfsite .wrap{flex-direction:column;align-items:flex-start}
  .values{grid-template-columns:1fr;gap:16px}.values>div{padding:32px 24px 36px}
  .lrow ul,.lrow.multi ul{grid-template-columns:repeat(3,1fr);gap:12px 18px}.lrow li{height:56px}.lrow img{max-width:min(92px,100%);max-height:40px}
- .coop{grid-template-columns:1fr}.coop>div,.coop>div:nth-child(-n+2){grid-column:auto;padding:24px}
+ .coop{grid-template-columns:1fr}.coop>div{grid-column:auto;padding:24px}
  .foot,.foot-off{grid-template-columns:1fr}.foot{gap:32px}.foot-off{grid-row:auto}
  .drawer nav{grid-template-columns:1fr;gap:26px;padding-block:32px 90px}
  .callbar{position:fixed;inset:auto 0 0;z-index:28;display:grid;grid-template-columns:1fr 1fr;background:#fff;border-top:1px solid var(--navy)}

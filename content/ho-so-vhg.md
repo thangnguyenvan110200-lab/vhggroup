@@ -164,7 +164,7 @@ Thông qua sự phối hợp này, khách hàng có thể tiếp cận mạng l�
 
 CHUỖI CUNG ỨNG TÍCH HỢP
 
-VHG Living Furniture kết nối các nhà bán lẻ, nhà nhập khẩu và nhà phân phối quốc tế với mạng lưới ba cơ sở sản xuất tại Việt Nam và Campuchia. Từ phát triển sản phẩm, lựa chọn nguồn cung đến sản xuất, kiểm soát chất lượng và giao hàng, chúng tôi phối hợp các năng lực để đáp ứng yêu cầu của từng chương trình cung ứng.
+Thành lập năm 2020, VHG Living Furniture là đơn vị phát triển chuỗi cung ứng nội thất của VHG Group, kết nối các nhà bán lẻ, nhà nhập khẩu và nhà phân phối quốc tế với mạng lưới ba cơ sở sản xuất tại Việt Nam và Campuchia. Từ phát triển sản phẩm, lựa chọn nguồn cung đến sản xuất, kiểm soát chất lượng và giao hàng, chúng tôi phối hợp các năng lực để đáp ứng yêu cầu của từng chương trình cung ứng.
 
 +------------------------+-----------------------+-----------------------+
 | 87.000 m²              | 300+                  | 1.340+                |
@@ -173,13 +173,13 @@ VHG Living Furniture kết nối các nhà bán lẻ, nhà nhập khẩu và nh�
 +========================+=======================+=======================+
 +------------------------+-----------------------+-----------------------+
 
-**Mạng lưới sản xuất.** Việt Nam 40.000 m², Campuchia 33.000 m² và nhà máy ván ép Campuchia 14.000 m².
+**Mạng lưới sản xuất.** VHG Home tại Châu Đức, Việt Nam; VHG Cambodia và VHG Plywood Cambodia tại Campuchia. Các cơ sở bổ trợ nhau về năng lực sản xuất, danh mục sản phẩm và nguồn nguyên vật liệu.
 
-**Giải pháp chủ lực.** Phát triển sản phẩm, sản xuất theo thiết kế hoặc yêu cầu khách hàng (OEM/ODM), cung ứng nguyên vật liệu, nội thất dự án và hỗ trợ xuất khẩu.
+**Giải pháp chủ lực.** Sản xuất và quản trị chất lượng; OEM/ODM và phát triển sản phẩm theo yêu cầu; cung ứng dự án và nguyên vật liệu; logistics và xuất khẩu.
 
 **Danh mục sản phẩm.** Tủ bếp, tủ lavabo, nội thất dạng tủ, nội thất phòng ngủ và phòng khách, ván ép, nội thất dự án nhà ở.
 
-**Thị trường.** Hoa Kỳ, châu Âu, Việt Nam; hướng đến cơ hội cung ứng nguyên vật liệu tại Mexico.
+**Thị trường.** Hoa Kỳ là thị trường bán lẻ trọng điểm; châu Âu, Việt Nam; hướng đến cơ hội cung ứng ván và nguyên vật liệu tại Mexico.
 
 ## 3.2.2. VHG Home
 
@@ -198,7 +198,7 @@ VHG Home là nền tảng sản xuất nội thất chủ lực của Tập đo�
 
 **Sản phẩm.** Tủ bếp, tủ lavabo, đồ gia dụng, cánh tủ, mặt ngăn kéo, khung tủ, phào chỉ gỗ và nội thất trong nhà.
 
-**Giá trị mang lại.** Kết nối phát triển mẫu với sản xuất thực tế, quản lý chất lượng và cải tiến quy trình.
+**Giá trị mang lại.** Kết nối phát triển mẫu với sản xuất thực tế, quản lý chất lượng và cải tiến quy trình. Từ bản vẽ, vật liệu đến mẫu, bề mặt hoàn thiện và đóng gói, từng bước được thống nhất với khách hàng trước khi triển khai.
 
 ## 3.2.3. VHG Ex-Import
 
@@ -299,15 +299,15 @@ Am hiểu địa phương. Kết nối toàn cầu.
 
 Từ nền tảng tại Việt Nam, VHG mở rộng mạng lưới sản xuất và hỗ trợ thương mại sang Campuchia và Hoa Kỳ, đồng thời kết nối với các thị trường quốc tế.
 
-**Việt Nam.** Trụ sở chính tại Hà Nội, văn phòng tại TP. Hồ Chí Minh, năng lực sản xuất tại Châu Đức cùng hệ thống phân phối, logistics và năng lượng.
+**Việt Nam.** Trụ sở chính tại Hà Nội, văn phòng và showroom tại TP. Hồ Chí Minh, năng lực sản xuất tại Châu Đức cùng hệ thống phân phối, logistics và năng lượng.
 
-**Campuchia.** Mạng lưới sản xuất nội thất và ván ép, bổ sung năng lực và đa dạng hóa nguồn cung.
+**Campuchia.** Mạng lưới sản xuất nội thất, tủ bếp và ván ép, bổ sung năng lực và đa dạng hóa nguồn cung.
 
-**Hoa Kỳ.** Hỗ trợ khách hàng, kết nối thị trường và hoạt động kho vận.
+**Hoa Kỳ.** Thị trường bán lẻ trọng điểm của mảng nội thất; hỗ trợ khách hàng tại California, kết nối thị trường và hoạt động kho vận.
 
 **Châu Âu.** Thị trường xuất khẩu và hợp tác thương mại quốc tế.
 
-**Mexico.** Thị trường đang phát triển cơ hội cung ứng nguyên vật liệu.
+**Mexico.** Thị trường đang phát triển cơ hội cung ứng ván và nguyên vật liệu.
 
 +-----------------------------------+---------------------------------------+
 | 3                                 | 87.000 m²                             |
@@ -352,7 +352,7 @@ Phát triển hôm nay, tạo giá trị dài hạn.
 
 VHG hướng đến tăng trưởng gắn liền với chất lượng, hiệu quả sử dụng nguồn lực và trách nhiệm trong chuỗi cung ứng.
 
-**Chất lượng sản phẩm.** Chú trọng kiểm soát chất lượng xuyên suốt từ phát triển sản phẩm, nguyên vật liệu đến sản xuất và giao hàng.
+**Chất lượng sản phẩm.** Chú trọng kiểm soát chất lượng xuyên suốt từ phát triển sản phẩm, nguyên vật liệu đến sản xuất và giao hàng. Trong mảng nội thất, sản phẩm được kiểm tra ở bốn điểm: nguyên vật liệu, quá trình sản xuất, thành phẩm và trước khi xuất khẩu.
 
 **Công nghệ và vận hành.** Phát huy năng lực gia công CNC, công nghệ hoàn thiện bề mặt và tự động hóa nhằm cải thiện hiệu suất sản xuất.
 
@@ -402,13 +402,15 @@ Cùng mở rộng cơ hội, cùng kiến tạo giá trị.
 
 VHG chào đón các doanh nghiệp trong và ngoài nước cùng phát triển những cơ hội hợp tác dựa trên nhu cầu thị trường, thế mạnh chuyên môn và tầm nhìn dài hạn.
 
-**Nhà bán lẻ, nhà nhập khẩu và nhà phân phối.** Phát triển sản phẩm, OEM/ODM, cung ứng nguyên vật liệu và sản xuất nội thất.
+**Nhà bán lẻ, nhà nhập khẩu và nhà phân phối.** Phát triển danh mục nội thất, sản xuất OEM/ODM, cung ứng cấu kiện và nguyên vật liệu.
 
 **Thương hiệu quốc tế.** Phát triển thị trường, hệ thống phân phối và kênh bán hàng tại Việt Nam.
 
 **Nhà sản xuất và nhà cung ứng.** Phát triển nguồn cung, kết nối năng lực sản xuất và cung ứng sản phẩm.
 
 **Đối tác logistics và thương mại.** Hợp tác vận tải quốc tế, thông quan, kho vận và phân phối.
+
+**Nhà phát triển dự án.** Phối hợp giải pháp nội thất, vật liệu, số lượng và kế hoạch giao hàng cho dự án nhà ở, lưu trú và công trình.
 
 **Đối tác năng lượng và công nghệ.** Khảo sát cơ hội đầu tư, phát triển dự án và giải pháp năng lượng tái tạo.
 
@@ -429,6 +431,8 @@ Hãy cùng VHG kết nối cơ hội trên thị trường toàn cầu.
 **Email.** contact@vhg.vn
 
 **Điện thoại.** +84 903 289 908
+
+**Nội thất.** sales.lf@vhg.vn
 
 **Logistics.** info@megacargo.vn
 
