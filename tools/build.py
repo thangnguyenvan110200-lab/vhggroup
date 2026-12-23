@@ -50,8 +50,10 @@ UNITS = [  # mục, trang, tên, màu, ảnh, ảnh phụ, logo
     ("3.2.4", "mega-cargo", "Mega Cargo", "#1668b8", "cau-cang", ["tau-container", "container"], "logo-mega-cargo.svg"),
     ("3.2.5", "vhg-energy", "VHG Energy", "#a66a00", "tam-pin", ["dien-mat-troi", "mai-nha"], "logo-vhg-energy.png"),
 ]
+TITLE = {"vhg-living-furniture": "Cung ứng nội thất tích hợp tại hai quốc gia", "vhg-home": "Nền tảng sản xuất nội thất chủ lực của Tập đoàn", "vhg-ex-import": "Đưa thương hiệu quốc tế đến Việt Nam",
+         "mega-cargo": "Giải pháp Logistics Thông minh, Kết nối Việt Nam với Quốc tế", "vhg-energy": "Đầu tư năng lượng sạch cho tăng trưởng có trách nhiệm"}
 NAV = [("gioi-thieu", "Giới thiệu"), ("he-sinh-thai", "Hệ sinh thái"), ("hop-tac", "Hợp tác"), ("hop-tac#lien-he", "Liên hệ")]
-SUB = {"gioi-thieu": [("tam-nhin", "Tầm nhìn và giá trị cốt lõi"), ("hanh-trinh", "Hành trình phát triển"), ("co-cau", "Cơ cấu tập đoàn"), ("lanh-dao", "Ban lãnh đạo"), ("nang-luc", "Năng lực toàn cầu"), ("ben-vung", "Chất lượng và bền vững"), ("chien-luoc", "Định hướng chiến lược"), ("du-an", "Dự án tiêu biểu"), ("doi-tac", "Thị trường và đối tác")],
+SUB = {"gioi-thieu": [("tong-quan", "Tổng quan"), ("hanh-trinh", "Hành trình"), ("tam-nhin", "Tầm nhìn & Giá trị"), ("co-cau", "Cơ cấu & Lãnh đạo"), ("nang-luc", "Năng lực"), ("chien-luoc", "Chiến lược"), ("ben-vung", "Bền vững"), ("doi-tac", "Đối tác")],
        "hop-tac": [("co-hoi", "Cơ hội hợp tác"), ("lien-he", "Thông tin liên hệ")]}
 CONTACT = dict(S["5.4"]["items"])
 MAIL, TEL = CONTACT["Email"], CONTACT["Điện thoại"]
@@ -69,15 +71,21 @@ def btn(href, t, cls=""): return f'<a class="btn {cls}" href="{href}">{t}{ARROW}
 def offset(n, alt="", color="var(--blue)"): return f'<div class="offset" style="--c:{color}">{img(n, alt)}</div>'
 def head(t, lead=""): return f'<div class="head"><h2>{e(t)}</h2>' + (f"<p>{e(lead)}</p>" if lead else "") + "</div>"
 
+def draft(t, d): return f'<div class="draft"><strong>{e(t)}</strong><p>{e(d)}</p><span>Đang chờ nội dung</span></div>'
+def org():
+    return '<figure class="org"><div class="box">Hội đồng Quản trị</div><div class="box">Tổng Giám đốc</div><div class="kids">' + "".join(f'<a class="box" href="{u[1]}.html">{u[2]}</a>' for u in UNITS) + '</div><figcaption>Sơ đồ minh họa, chờ Tập đoàn xác nhận.</figcaption></figure>'
+
 def layout(slug, title, desc, body, cls=""):
     cur = slug.split("#")[0]; unit = any(cur == u[1] for u in UNITS)
     def a(s, t):
         on = s == cur or (s == "he-sinh-thai" and unit)
         return f'<a href="{url(s)}"{" aria-current=" + chr(34) + "page" + chr(34) if on else ""}>{t}</a>'
-    subs = {**SUB, "he-sinh-thai": None}
+    def item(s, t):
+        kids = [(u[1], u[2]) for u in UNITS] if s == "he-sinh-thai" else [(f"{s}#{h}", x) for h, x in SUB.get(s, [])]
+        return f'<div>{a(s, t)}' + ("<ul>" + "".join(f'<li><a href="{url(k)}">{x}</a></li>' for k, x in kids) + "</ul>" if kids else "") + "</div>"
     drawer = ""
     for s, t in NAV[:3]:
-        kids = [(u[1], u[2]) for u in UNITS] if s == "he-sinh-thai" else [(f"{s}#{h}", x) for h, x in subs[s]]
+        kids = [(u[1], u[2]) for u in UNITS] if s == "he-sinh-thai" else [(f"{s}#{h}", x) for h, x in SUB[s]]
         drawer += f'<div>{a(s, t)}<ul>' + "".join(f'<li><a href="{url(k)}">{x}</a></li>' for k, x in kids) + "</ul></div>"
     offices = "".join(f"<p><strong>{e(k)}</strong><br>{e(v)}</p>" for k, v in S["5.4"]["items"][:5])
     return f'''<!DOCTYPE html>
@@ -96,9 +104,9 @@ def layout(slug, title, desc, body, cls=""):
 <body class="{cls}">
 <a class="skip" href="#noi-dung">Đến nội dung chính</a>
 <header class="top"><div class="wrap">
-<nav class="nav" aria-label="Menu chính">{"".join(a(s, t) for s, t in NAV[:2])}</nav>
+<nav class="nav" aria-label="Menu chính">{"".join(item(s, t) for s, t in NAV[:2])}</nav>
 <a class="logo" href="index.html"><img src="{IMG}logo-vhg.png" alt="VHG Group, về trang chủ" width="96" height="33"></a>
-<div class="right"><nav class="nav" aria-label="Hợp tác và liên hệ">{"".join(a(s, t) for s, t in NAV[2:])}</nav>
+<div class="right"><nav class="nav" aria-label="Hợp tác và liên hệ">{"".join(item(s, t) for s, t in NAV[2:])}</nav>
 <button class="burger" aria-expanded="false" aria-controls="menu" aria-label="Mở menu"><span></span><span></span><span></span></button></div>
 </div></header>
 <div class="drawer" id="menu" hidden><nav class="wrap" aria-label="Tất cả các trang">{drawer}</nav></div>
@@ -123,7 +131,7 @@ def banner(title, lead, photo, crumb="", color="", logo=""):
 # ---------- Trang chủ ----------
 slides = [("tau-container", S["1.1"]["p"][1], S["1.1"]["p"][2], "gioi-thieu", "Tìm hiểu về VHG"),
           ("phong-an", S["1.4"]["p"][0], S["1.4"]["p"][1], "he-sinh-thai", "Xem hệ sinh thái"),
-          ("kho-hang", S["3.3"]["p"][0], S["3.3"]["p"][1], "he-sinh-thai#giai-phap", "Xem giải pháp chuỗi cung ứng"),
+          ("kho-hang", S["3.3"]["p"][0], S["3.3"]["p"][1], "gioi-thieu#chuoi-cung-ung", "Xem giải pháp chuỗi cung ứng"),
           ("dien-mat-troi", S["4.4"]["p"][0], S["4.4"]["p"][1], "gioi-thieu#ben-vung", "Xem định hướng bền vững")]
 hero = '<section class="hero" aria-roledescription="băng chuyền" aria-label="Giới thiệu nhanh"><div class="track" tabindex="0">'
 for i, (ph, t, d, l, b) in enumerate(slides):
@@ -145,7 +153,7 @@ def tiles():
     role = dict(S["2.2"]["items"])
     return '<div class="tiles">' + "".join(f'<a href="{u[1]}.html"><span class="mark"><img src="{IMG}{u[6]}" alt="" loading="lazy"></span><strong>{u[2]}</strong><span>{e(role[u[2]])}</span></a>' for u in UNITS) + "</div>"
 cta = f'<section class="cta"><div class="wrap"><h2>{e(S["5.4"]["p"][0].rstrip("."))}</h2><div>{btn("hop-tac.html", "Xem cơ hội hợp tác", "light")}{btn("hop-tac.html#lien-he", "Liên hệ VHG", "light")}</div></div></section>'
-home = hero + f'''<section class="tint" id="gioi-thieu"><div class="wrap sec split"><div><h2>{e(S["1.4"]["title"])}</h2>{paras(S["1.4"]["p"][2:4])}{btn("gioi-thieu.html", "Đọc giới thiệu tập đoàn")}</div>{stats(S["1.3"]["stats"], "six")}</div></section>
+home = hero + f'''<section class="tint" id="gioi-thieu"><div class="wrap sec split"><div><h2>Hơn ba thập kỷ kết nối thị trường</h2>{paras(S["1.4"]["p"][2:4])}{btn("gioi-thieu.html", "Đọc giới thiệu tập đoàn")}</div>{stats(S["1.3"]["stats"], "six")}</div></section>
 <section class="wrap sec" id="linh-vuc">{head("Lĩnh vực hoạt động", S["3.1"]["p"][0])}{sectors}</section>
 <section class="tint" id="giai-phap"><div class="wrap sec">{head(S["3.3"]["title"], S["3.3"]["p"][0])}{steps()}</div></section>
 <section class="wrap sec" id="du-an">{head(S["4.3"]["title"])}{stories()}</section>
@@ -169,7 +177,7 @@ def logos():
             o += f'<div style="--n:{len(names)}"><h3>{e(t)}</h3><ul>' + "".join(f'<li><img src="{IMG}doi-tac/{LOGO[n]}.webp" alt="{e(n)}" loading="lazy"></li>' if n in LOGO else f"<li><span>{e(n)}</span></li>" for n in names) + "</ul></div>"
         o += "</div>"
     return o + "</div>"
-INPAGE = '<nav class="inpage" aria-label="Trong trang này"><div class="wrap">' + "".join(f'<a href="#{h}">{t}</a>' for h, t in [("tong-quan", "Tổng quan"), ("tam-nhin", "Tầm nhìn"), ("hanh-trinh", "Hành trình"), ("co-cau", "Cơ cấu"), ("lanh-dao", "Ban lãnh đạo"), ("nang-luc", "Năng lực"), ("ben-vung", "Bền vững"), ("chien-luoc", "Chiến lược"), ("du-an", "Dự án"), ("doi-tac", "Đối tác")]) + "</div></nav>"
+INPAGE = '<nav class="inpage" aria-label="Trong trang này"><div class="wrap">' + "".join(f'<a href="#{h}">{t}</a>' for h, t in SUB["gioi-thieu"]) + "</div></nav>"
 v = S["1.5"]["subs"]; msg = S["1.2"]["p"]
 def milestone(t, d):
     y, n = t.split(": ", 1); return f"<li><span>{e(y)}</span><div><h3>{e(n)}</h3><p>{e(d)}</p></div></li>"
@@ -180,24 +188,25 @@ def leader(n, b):
     role, _, more = b[0].partition(". ")
     return f'<li>{pic}<div><h3>{e(n)}</h3><p class="role">{e(role.rstrip("."))}</p>' + (f"<p>{e(more)}</p>" if more else "") + "</div></li>"
 about = banner("Giới thiệu VHG Group", cap(S["1.1"]["p"][0]), "ha-noi") + INPAGE + f'''
-<section class="wrap sec split" id="tong-quan"><div><h2>{e(S["1.4"]["p"][0].rstrip("."))}</h2>{paras(S["1.4"]["p"][1:])}</div>{stats(S["1.3"]["stats"], "six")}</section>
+<section class="wrap sec split" id="tong-quan"><div><h2>{e(S["1.7"]["p"][0])}</h2>{paras(S["1.7"]["p"][1:])}</div>{stats(S["1.3"]["stats"], "six")}</section>
 <section class="tint" id="thong-diep"><div class="wrap sec letter"><figure><img src="{IMG}bui-le-huy.webp" alt="Bùi Lê Huy" loading="lazy"></figure><div><h2>{e(S["1.2"]["title"])}</h2>{paras(msg[:-2])}<p>{e(msg[-2])}<br><strong>Bùi Lê Huy</strong><br>{e(msg[-1])}</p></div></div></section>
-<section class="wrap sec" id="tam-nhin">{head("Tầm nhìn và sứ mệnh")}<div class="duo"><div><h3>{v[0][0]}</h3>{paras(v[0][1])}</div><div><h3>{v[1][0]}</h3>{paras(v[1][1])}</div></div>
-<div class="head after"><h2>{v[2][0]}</h2></div>{values(v[2][1])}</section>
-<section class="tint" id="hanh-trinh"><div class="wrap sec">{head(S["2.1"]["title"], S["2.1"]["p"][0])}<ol class="time">{"".join(milestone(a, b) for a, b in S["2.1"]["items"])}</ol></div></section>
-<section class="wrap sec" id="co-cau">{head(S["2.2"]["title"], S["2.2"]["p"][0])}{tiles()}</section>
+<section class="wrap sec" id="hanh-trinh">{head(S["2.1"]["title"], S["2.1"]["p"][0])}<ol class="time">{"".join(milestone(a, b) for a, b in S["2.1"]["items"])}</ol></section>
+<section class="tint" id="tam-nhin"><div class="wrap sec">{head("Tầm nhìn và sứ mệnh")}<div class="duo"><div><h3>{v[0][0]}</h3>{paras(v[0][1])}</div><div><h3>{v[1][0]}</h3>{paras(v[1][1])}</div></div>
+<div class="head after"><h2>{v[2][0]}</h2></div>{values(v[2][1])}</div></section>
+<section class="wrap sec" id="co-cau">{head("Cơ cấu tập đoàn", "Các lĩnh vực bổ trợ. Một định hướng chung.")}<p class="note top0">{e(S["2.2"]["p"][0])}</p>{org()}<h3 class="sub">Đơn vị thành viên</h3>{tiles()}</section>
 <section class="tint" id="lanh-dao"><div class="wrap sec">{head(S["5.2"]["title"])}<ul class="leaders">{"".join(leader(n, b) for n, b in S["5.2"]["subs"] if n not in AN)}</ul></div></section>
-<section class="wrap sec" id="nang-luc">{head("Năng lực toàn cầu", S["4.1"]["p"][0])}<div class="split start"><div>{offset("tau-container")}<p class="lead gap">{e(S["4.1"]["p"][1])}</p>{stats(S["4.1"]["stats"], "two")}</div>{rows(S["4.1"]["items"])}</div></section>
-<section class="tint" id="ben-vung"><div class="wrap sec">{head(S["4.4"]["title"], S["4.4"]["p"][0])}<div class="split">{offset("mai-nha")}<div><p class="lead">{e(S["4.4"]["p"][1])}</p>{rows(S["4.4"]["items"])}</div></div></div></section>
-<section class="wrap sec" id="chien-luoc">{head(S["2.3"]["title"], S["2.3"]["p"][0])}<p class="note top0">{e(S["2.3"]["p"][1])}</p><div class="trio six6">{"".join(f"<div><h4>{e(a)}</h4>{paras(b)}</div>" for a, b in S["2.3"]["subs"])}</div></section>
+<section class="wrap sec" id="nang-luc">{head("Năng lực cốt lõi", S["3.4"]["p"][0])}<div class="trio six6">{"".join(f"<div><h4>{e(a)}</h4><p>{e(b)}</p></div>" for a, b in S["3.4"]["items"])}</div><p class="note">{e(S["3.4"]["p"][1])}</p></section>
+<section class="tint" id="chuoi-cung-ung"><div class="wrap sec">{head("Năng lực chuỗi cung ứng", S["3.3"]["p"][0])}{steps()}</div></section>
+<section class="wrap sec" id="mang-luoi">{head(S["4.1"]["title"], S["4.1"]["p"][0])}<div class="split start"><div>{offset("tau-container")}<p class="lead gap">{e(S["4.1"]["p"][1])}</p>{stats(S["4.1"]["stats"], "two")}</div>{rows(S["4.1"]["items"])}</div></section>
 <section class="tint" id="du-an"><div class="wrap sec">{head(S["4.3"]["title"])}{stories()}</div></section>
-<section class="wrap partners" id="doi-tac"><h2>{e(S["4.2"]["title"])}</h2><p>{e(S["4.2"]["p"][0])}</p>{logos()}</section>{cta}'''
+<section class="wrap sec" id="chien-luoc">{head(S["2.3"]["title"], S["2.3"]["p"][0])}<p class="note top0">{e(S["2.3"]["p"][1])}</p><div class="trio six6">{"".join(f"<div><h4>{e(a)}</h4>{paras(b)}</div>" for a, b in S["2.3"]["subs"])}</div>{draft("Mục tiêu trọng tâm", "Mục tiêu theo năm và theo từng thị trường.")}</section>
+<section class="tint" id="ben-vung"><div class="wrap sec">{head(S["4.4"]["title"], S["4.4"]["p"][0])}<div class="split">{offset("mai-nha")}<div><p class="lead">{e(S["4.4"]["p"][1])}</p>{rows(S["4.4"]["items"])}</div></div><div class="drafts">{draft("Cam kết môi trường", "Cam kết và chỉ tiêu cụ thể.")}{draft("Hoạt động xã hội", "Chương trình, hình ảnh và kết quả.")}{draft("Số liệu thực tế", "Số liệu về năng lượng, nguồn lực và con người.")}</div></div></section>
+<section class="wrap partners" id="doi-tac"><h2>{e(S["4.2"]["title"])}</h2><p>{e(S["4.2"]["p"][0])}</p>{logos()}{draft("Giá trị hợp tác", "VHG hợp tác gì và mang lại gì cho từng nhóm đối tác.")}</section>{cta}'''
 
 # ---------- Hệ sinh thái ----------
 eco = banner(S["3.1"]["title"], S["3.1"]["p"][0], "ho-chi-minh") + f'''
 <section class="wrap sec"><div class="duo text">{paras(S["3.1"]["p"][1:])}</div>{sectors}</section>
-<section class="tint" id="giai-phap"><div class="wrap sec">{head(S["3.3"]["title"], S["3.3"]["p"][0])}<p class="note top0">{e(S["3.3"]["p"][1])}</p>{steps()}</div></section>
-<section class="wrap sec" id="vi-sao">{head(S["3.4"]["title"], S["3.4"]["p"][0])}<div class="trio six6">{"".join(f"<div><h4>{e(a)}</h4><p>{e(b)}</p></div>" for a, b in S["3.4"]["items"])}</div><p class="note">{e(S["3.4"]["p"][1])}</p></section>{cta}'''
+{cta}'''
 
 LF = "https://thangnguyenvan110200-lab.github.io/lflivingfurniture/"  # website riêng của LF; đổi ở đây khi có tên miền chính thức
 LF_MAIL = "sales.lf@vhg.vn"
@@ -217,11 +226,13 @@ def unit_page(i):
     k, slug, name, col, ph, extra, logo = UNITS[i]; s = S[k]; n = UNITS[(i + 1) % 5]
     crumb = '<a class="crumb" href="he-sinh-thai.html">Hệ sinh thái</a>'
     mail = {"mega-cargo": CONTACT["Logistics"], "vhg-living-furniture": LF_MAIL}.get(slug, MAIL)
+    act = {"vhg-living-furniture": btn(LF, "Mở website LF") + btn("mailto:" + mail, "Gửi email " + mail),
+           "mega-cargo": btn(f"mailto:{mail}?subject=Y%C3%AAu%20c%E1%BA%A7u%20b%C3%A1o%20gi%C3%A1", "Yêu cầu báo giá") + btn("#chi-tiet", "Xem dịch vụ")}.get(slug, btn("hop-tac.html#lien-he", "Liên hệ VHG"))
     lf = slug == "vhg-living-furniture"; sp, site = lf_products() if lf else ("", "")
     return banner(name, cap(s["p"][0]), ph, crumb, col) + f'''<div style="--c:{col}" class="unitpage">
-<section class="wrap sec split"><div><p class="lead">{e(s["p"][1])}</p>{btn(f"mailto:{mail}?subject=Li%C3%AAn%20h%E1%BB%87%20" + name.replace(" ", "%20"), "Gửi email đến " + mail)}{btn(LF, "Mở website LF") if lf else ""}</div>{offset(extra[0], "", col)}</section>
+<section class="wrap sec split"><div><h2>{e(TITLE[slug])}</h2><p class="lead">{e(s["p"][1])}</p>{act}</div>{offset(extra[0], "", col)}</section>
 <section class="band"><div class="wrap">{stats(s["stats"])}</div></section>
-{sp}<section class="wrap sec split rev">{offset(extra[1], "", col)}{rows(s["items"])}</section>{site}</div>
+{sp}<section class="wrap sec split rev" id="chi-tiet">{offset(extra[1], "", col)}{rows(s["items"])}</section>{site}</div>
 <nav class="next" style="--c:{n[3]}" aria-label="Đơn vị tiếp theo"><a class="wrap" href="{n[1]}.html"><span>Đơn vị tiếp theo</span><strong>{n[2]}</strong>{ARROW}</a></nav>'''
 
 # ---------- Hợp tác ----------

@@ -74,6 +74,18 @@ NHANH -- TINH GỌN -- TỐI ƯU CHI PHÍ
 
 **Tối ưu chi phí.** Hướng đến hiệu quả tổng thể của chuỗi cung ứng, đồng thời duy trì chất lượng sản phẩm.
 
+## 1.7. Tổng quan
+
+Đối tác Chuỗi cung ứng Tích hợp Toàn cầu
+
+Thành lập năm 1993, Viet Hong Group (VHG) là tập đoàn đa ngành của Việt Nam, phát triển trên nền tảng hơn ba thập kỷ kinh nghiệm trong thương mại quốc tế, sản xuất và quản lý chuỗi cung ứng.
+
+Từ những bước đầu trong lĩnh vực phân phối thương hiệu quốc tế, VHG đã từng bước mở rộng năng lực, xây dựng hệ sinh thái kinh doanh tích hợp với năm lĩnh vực hoạt động.
+
+VHG hướng đến vai trò đối tác đồng hành cùng khách hàng trong toàn bộ quá trình đưa sản phẩm ra thị trường, từ phát triển ý tưởng, tìm kiếm nguồn cung, tổ chức sản xuất đến vận chuyển và phân phối.
+
+Với sự hiện diện tại Việt Nam, Campuchia và Hoa Kỳ, VHG kết hợp nguồn lực khu vực với kinh nghiệm quốc tế nhằm mang lại các giải pháp linh hoạt, hiệu quả và bền vững.
+
 # 02. HÀNH TRÌNH VÀ CHIẾN LƯỢC
 
 ## 2.1. Hành trình phát triển
